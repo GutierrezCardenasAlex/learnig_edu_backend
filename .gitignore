@@ -28,5 +28,5 @@ pnpm-workspaces.yaml
 pnpm-lock.yaml
 package-lock.json
 yarn.lock
-
+.env.example
 mdbinstall.log

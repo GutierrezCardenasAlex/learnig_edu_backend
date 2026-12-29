@@ -1,18 +1,28 @@
 const nodemailer = require("nodemailer");
 
+const getMailConfig = () => {
+    const host = process.env.MAIL_HOST;
+    const port = Number(process.env.MAIL_PORT || 587);
+    const user = process.env.MAIL_USER;
+    const rawPass = process.env.MAIL_PASS || "";
+    const pass = host === "smtp.gmail.com" ? rawPass.replace(/\s/g, "") : rawPass;
+
+    return {
+        host,
+        port,
+        secure: port === 465,
+        auth: {
+            user,
+            pass,
+        },
+    };
+};
+
 const mailSender = async (email, title, body) => {
     try {
-        let transporter = nodemailer.createTransport({
-            host: process.env.MAIL_HOST,   // smtp.gmail.com
-            port: 587,
-            secure: false, // TLS
-            auth: {
-                user: process.env.MAIL_USER,
-                pass: process.env.MAIL_PASS,
-            },
-        });
+        const transporter = nodemailer.createTransport(getMailConfig());
 
-        let info = await transporter.sendMail({
+        const info = await transporter.sendMail({
             from: `"Academia Sigzen" <${process.env.MAIL_USER}>`,
             to: email,
             subject: title,
@@ -23,7 +33,9 @@ const mailSender = async (email, title, body) => {
         return info;
     } catch (error) {
         console.log("ERROR EMAIL:", error.message);
+        throw error;
     }
 };
 
 module.exports = mailSender;
+module.exports.getMailConfig = getMailConfig;

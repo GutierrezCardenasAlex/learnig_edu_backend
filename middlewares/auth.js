@@ -6,21 +6,21 @@ const User = require("../models/User");
 exports.auth = async(req, res, next) => {
     try{
         //extracting.. 
-        const token = req.cookies.token || req.body.token
-                     || req.header("Authorization").replace("Bearer ", "");
+        const authHeader = req.header("Authorization");
+        const token = req.cookies?.token || req.body?.token
+                     || (authHeader?.startsWith("Bearer ") ? authHeader.replace("Bearer ", "") : authHeader);
 
         //if token is  missing...
         if(!token) {
             return res.status(401).json({
                 success:false,
-                message:'TOken is missing',
+                message:'Token is missing',
             });
         }
 
         //verifying... the token
         try{
             const decode = jwt.verify(token, process.env.JWT_SECRET);
-            console.log(decode);
             req.user = decode;
 
         } catch (error) {

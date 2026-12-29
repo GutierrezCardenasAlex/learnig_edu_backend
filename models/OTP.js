@@ -6,6 +6,8 @@ const OTPSchema = new mongoose.Schema({
     email:{
         type:String,
         required: true,
+        lowercase:true,
+        trim:true,
     },
     otp: {
         type:String,
@@ -13,8 +15,8 @@ const OTPSchema = new mongoose.Schema({
     },
     createdAt: {
         type:Date,
-        default:Date.now(),
-        // expires: 5*60*60*60,
+        default:Date.now,
+        expires: 5 * 60,
     }
 });
 
@@ -23,13 +25,17 @@ const OTPSchema = new mongoose.Schema({
 async function sendVerificationEmail(email, otp) {
     try{
         const mailResponse = await mailSender(email,
-             "Verification EMAIL from StudyNotion by-Dhruv",
+             "Codigo de verificacion - Academia Sigzen",
              emailTemplate(otp));
-        console.log("Email sended Successfully!! => ", mailResponse);
+        console.log("Verification email sent:", mailResponse?.messageId);
     } catch(error) {
-        // console.error(error);
-        console.log("error while SENDING.. EMAIL", error);
-        throw error;
+        console.log("error while SENDING.. EMAIL", error.message);
+
+        if (process.env.NODE_ENV === "production") {
+            throw error;
+        }
+
+        console.log("DEV OTP FALLBACK ENABLED. OTP was not emailed.");
     }
 }
 

@@ -1,2 +1,5 @@
+allowBuilds:
+  bcrypt: false
+  core-js: false
 onlyBuiltDependencies:
   - bcrypt

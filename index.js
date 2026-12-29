@@ -17,6 +17,7 @@ const paymentRoutes = require("./routes/Payments");
 const courseRoutes = require("./routes/Course");
 const contactUsRoute = require("./routes/Contact");
 const orderRoutes = require("./routes/Order");
+const exampleRoutes = require("./routes/Examen");
 
 
 const PORT = process.env.PORT || 4000;
@@ -46,6 +47,7 @@ app.use("/api/v1/course", courseRoutes);
 app.use("/api/v1/payment", paymentRoutes);
 app.use("/api/v1/reach", contactUsRoute);
 app.use("/api/v1/order", orderRoutes);
+app.use("/api/v1/examen",exampleRoutes);
 
 
 // Ruta de bienvenida
